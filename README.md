@@ -8,8 +8,6 @@ note: Sorry for the already existing files in the initial commit. I created the 
 To use `ztrue`, just type `ztrue` into your terminal. It will exit with exit code 0 and print nothing
 Example:
 ```
-````
-```
 [joe-schmoe@linux-pc ~] ztrue
 
 [joe-schmoe@linux-pc ~] echo $?
