@@ -5,7 +5,7 @@ fn readFile(io: Io, gpa: std.mem.Allocator, path: []const u8) ![]u8 {
     const file = try Io.Dir.cwd().openFile(io, path, .{});
     defer file.close(io);
 
-    const MAX_FILE_SIZE = comptime 15 << 20; // 15 MiB
+    const MAX_FILE_SIZE = comptime 16 << 20; // 16 MiB
 
     var buf: [4096]u8 = undefined;
     var reader = file.reader(io, &buf);
