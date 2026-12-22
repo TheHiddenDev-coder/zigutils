@@ -99,3 +99,4 @@ Blah blah blah, Dracula
 
 [joe-schmoe@linux-pc ~]$
 ```
+**NOTE**: On Unix-like systems, `zcat` also conventionally means decompress and print compressed files. Might cause naming issues. Feel free to modify the executable's name
