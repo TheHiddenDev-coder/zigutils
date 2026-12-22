@@ -33,7 +33,16 @@ pub fn main(init: std.process.Init) !void {
     }
 
     for (args[1..], 0..) |arg, idx| {
-        const contents = try readFile(io, init.gpa, arg);
+        const contents = readFile(io, init.gpa, arg) catch |err| {
+            switch (err) {
+                error.StreamTooLong => std.debug.print("zcat: {s}: file is over 15 MiB", .{arg}),
+                error.FileNotFound => std.debug.print("zcat: {s}: No such file or directory", .{arg}),
+                error.OutOfMemory => std.debug.print("zcat: System out of memory", .{}),
+                error.AccessDenied => std.debug.print("zcat: No permission to run program", .{}),
+                else => std.debug.print("zcat: An unexpected issue occured\nerr:{s} arg:{s}", .{ @errorName(err), arg }), // Yes, I am intentionally making this last one sound intimidating for normal users
+            }
+            std.process.exit(1);
+        };
         defer init.gpa.free(contents);
 
         if (idx != 0) try stdout.writeStreamingAll(io, "\n");
